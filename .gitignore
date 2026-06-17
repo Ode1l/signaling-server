@@ -1,6 +1,7 @@
 node_modules
 dist
-package-lock.json
+#used for npm ci
+# package-lock.json
 pnpm-lock.yaml
 
 # Editor directories and files
