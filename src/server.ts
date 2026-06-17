@@ -1,9 +1,21 @@
 import express from "express";
 import { randomUUID } from "crypto";
 import { createServer } from "http";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
 import { WebSocket, WebSocketServer } from "ws";
 
-import { signalingHost, signalingPort, iceServers } from "../configuration.json";
+type ServerConfig = {
+  signalingHost: string;
+  signalingPort: number;
+  iceServers: RTCIceServer[];
+};
+
+const configPath = fileURLToPath(new URL("../configuration.json", import.meta.url));
+const fileConfig = JSON.parse(readFileSync(configPath, "utf8")) as ServerConfig;
+const signalingHost = process.env.SIGNALING_HOST ?? fileConfig.signalingHost;
+const signalingPort = Number(process.env.SIGNALING_PORT ?? fileConfig.signalingPort);
+const iceServers = fileConfig.iceServers;
 
 const app = express();
 const server = createServer(app);
